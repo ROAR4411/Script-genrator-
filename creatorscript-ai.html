@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CreatorScript AI — Viral Video Scripts in Seconds</title>
+<meta name="description" content="Generate viral YouTube, Instagram and Facebook scripts, hooks, titles, hashtags and AI prompts instantly with CreatorScript AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#05050b; --bg-elevated:#0c0c16; --bg-elevated-2:#101020;
+  --glass:rgba(255,255,255,0.045); --glass-strong:rgba(255,255,255,0.07);
+  --glass-border:rgba(255,255,255,0.09);
+  --purple:#8b5cf6; --purple-2:#a78bfa; --blue:#4c8dff; --pink:#c965f5;
+  --text:#f3f3f8; --text-dim:#9a9ab2; --text-faint:#66667e;
+  --success:#34d399; --danger:#f87171;
+  --radius:18px; --radius-sm:12px; --radius-lg:26px;
+  --shadow-glass:0 8px 32px rgba(0,0,0,0.35);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html.light{
+  --bg:#f5f5fb; --bg-elevated:#ffffff; --bg-elevated-2:#f0f0f8;
+  --glass:rgba(255,255,255,0.65); --glass-strong:rgba(255,255,255,0.85);
+  --glass-border:rgba(20,20,45,0.09);
+  --text:#0f0f1a; --text-dim:#54546b; --text-faint:#8a8aa2;
+  --shadow-glass:0 8px 32px rgba(20,20,60,0.08);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  transition:background .4s var(--ease), color .4s var(--ease);
+  min-height:100vh;
+}
+h1,h2,h3,h4,.display{font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+::selection{background:var(--purple); color:#fff;}
+@media (prefers-reduced-motion: reduce){ *{animation-duration:.001s !important; transition-duration:.001s !important;} }
+
+/* ============ AURORA BACKGROUND ============ */
+#aurora{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
+#aurora span{position:absolute; border-radius:50%; filter:blur(90px); opacity:.55; will-change:transform;}
+#aurora span:nth-child(1){width:520px; height:520px; background:var(--purple); top:-160px; left:-120px; animation:float1 22s ease-in-out infinite;}
+#aurora span:nth-child(2){width:480px; height:480px; background:var(--blue); top:120px; right:-160px; animation:float2 26s ease-in-out infinite;}
+#aurora span:nth-child(3){width:420px; height:420px; background:var(--pink); bottom:-140px; left:20%; animation:float3 30s ease-in-out infinite;}
+html.light #aurora span{opacity:.28;}
+@keyframes float1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(80px,60px) scale(1.15);}}
+@keyframes float2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-70px,50px) scale(1.1);}}
+@keyframes float3{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(50px,-60px) scale(1.2);}}
+
+.wrap{position:relative; z-index:1;}
+
+/* ============ GLASS ============ */
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--shadow-glass);
+}
+
+/* ============ NAV ============ */
+nav{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 28px;
+  border-bottom:1px solid var(--glass-border);
+}
+.logo{display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px;}
+.logo .dot{width:9px; height:9px; border-radius:50%; background:linear-gradient(135deg,var(--purple),var(--blue)); box-shadow:0 0 12px var(--purple); animation:pulse 2.2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1; transform:scale(1);}50%{opacity:.5; transform:scale(.8);}}
+.nav-links{display:flex; gap:4px; align-items:center;}
+.nav-links button{
+  background:none; border:none; color:var(--text-dim); font-size:14px; font-weight:500;
+  padding:9px 16px; border-radius:100px; transition:all .25s var(--ease);
+}
+.nav-links button:hover{color:var(--text); background:var(--glass-strong);}
+.nav-links button.active{color:#fff; background:linear-gradient(135deg,var(--purple),var(--blue));}
+.nav-right{display:flex; align-items:center; gap:10px;}
+.icon-btn{
+  width:38px; height:38px; border-radius:100px; border:1px solid var(--glass-border);
+  background:var(--glass); display:flex; align-items:center; justify-content:center;
+  color:var(--text-dim); transition:all .25s var(--ease);
+}
+.icon-btn:hover{color:var(--text); transform:translateY(-1px); border-color:var(--purple);}
+.icon-btn svg{width:17px; height:17px;}
+.hamburger{display:none;}
+.mobile-menu{display:none; flex-direction:column; gap:2px; padding:10px 16px 16px;}
+.mobile-menu button{
+  background:none; border:none; color:var(--text-dim); text-align:left; font-size:15px; font-weight:500;
+  padding:12px 6px; border-radius:10px;
+}
+.mobile-menu button.active{color:var(--purple-2);}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:13px 26px; border-radius:100px; font-weight:600; font-size:14.5px;
+  border:1px solid transparent; transition:all .3s var(--ease); white-space:nowrap;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  color:#fff; box-shadow:0 4px 24px rgba(139,92,246,.35);
+}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 30px rgba(139,92,246,.5);}
+.btn-ghost{background:var(--glass); border:1px solid var(--glass-border); color:var(--text);}
+.btn-ghost:hover{border-color:var(--purple-2); transform:translateY(-2px);}
+.btn-sm{padding:8px 16px; font-size:13px;}
+.btn:disabled{opacity:.5; cursor:not-allowed; transform:none !important;}
+
+/* ============ VIEWS ============ */
+section.view{display:none; animation:viewIn .5s var(--ease);}
+section.view.active{display:block;}
+@keyframes viewIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+/* ============ HERO ============ */
+.hero{
+  max-width:920px; margin:0 auto; padding:110px 24px 70px; text-align:center;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; padding:7px 16px; border-radius:100px;
+  font-size:12.5px; font-weight:600; color:var(--purple-2); margin-bottom:26px;
+}
+.hero h1{
+  font-size:clamp(2.4rem,6vw,4.6rem); line-height:1.05; font-weight:700;
+  background:linear-gradient(135deg,#fff 20%,var(--purple-2) 60%,var(--blue) 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+html.light .hero h1{background:linear-gradient(135deg,#0f0f1a 15%,var(--purple) 60%,var(--blue) 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+.hero p.sub{
+  margin:24px auto 40px; max-width:640px; font-size:clamp(1rem,2vw,1.2rem);
+  color:var(--text-dim); line-height:1.6;
+}
+.hero-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+/* filmstrip signature element */
+.filmstrip-wrap{margin-top:64px; overflow:hidden; position:relative; -webkit-mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent); mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);}
+.filmstrip{display:flex; gap:14px; width:max-content; animation:scrollStrip 34s linear infinite;}
+.frame{
+  width:150px; height:96px; border-radius:12px; flex-shrink:0; position:relative;
+  display:flex; align-items:flex-end; padding:10px; font-size:11.5px; font-weight:600; color:#fff;
+  background:linear-gradient(160deg,var(--f1,#8b5cf6),var(--f2,#4c8dff)); overflow:hidden;
+}
+.frame::before{content:"";position:absolute; inset:0; background:repeating-linear-gradient(90deg,rgba(0,0,0,.15) 0 2px,transparent 2px 10px); opacity:.3;}
+.frame::after{content:"";position:absolute; top:6px; left:6px; right:6px; height:3px; border-radius:2px; background:rgba(255,255,255,.35);}
+@keyframes scrollStrip{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+/* ============ FEATURE GRID ============ */
+.section{max-width:1180px; margin:0 auto; padding:80px 24px;}
+.section-head{text-align:center; max-width:600px; margin:0 auto 48px;}
+.section-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:600; margin-bottom:14px;}
+.section-head p{color:var(--text-dim); font-size:16px; line-height:1.6;}
+.grid{display:grid; gap:18px;}
+.grid.cols-3{grid-template-columns:repeat(3,1fr);}
+.grid.cols-4{grid-template-columns:repeat(4,1fr);}
+@media(max-width:900px){.grid.cols-3,.grid.cols-4{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.grid.cols-3,.grid.cols-4{grid-template-columns:1fr;}}
+
+.card{
+  border-radius:var(--radius); padding:26px; transition:all .35s var(--ease); position:relative;
+}
+.card:hover{transform:translateY(-4px); border-color:var(--purple-2);}
+.card .ic{
+  width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(76,141,255,.18)); color:var(--purple-2); margin-bottom:16px;
+}
+.card .ic svg{width:20px; height:20px;}
+.card h3{font-size:16.5px; font-weight:600; margin-bottom:8px;}
+.card p{font-size:13.8px; color:var(--text-dim); line-height:1.55;}
+
+.platform-row{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:10px;}
+.platform-chip{display:flex; align-items:center; gap:9px; padding:12px 22px; border-radius:100px; font-weight:600; font-size:14px;}
+
+/* ============ GENERATOR LAYOUT ============ */
+.gen-layout{max-width:1320px; margin:0 auto; padding:36px 20px 100px; display:grid; grid-template-columns:400px 1fr; gap:22px; align-items:start;}
+@media(max-width:1000px){.gen-layout{grid-template-columns:1fr;}}
+.panel{border-radius:var(--radius-lg); padding:26px;}
+.panel-title{font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-faint); font-weight:700; margin-bottom:12px; margin-top:22px;}
+.panel-title:first-child{margin-top:0;}
+.pill-group{display:flex; flex-wrap:wrap; gap:8px;}
+.pill{
+  padding:9px 15px; border-radius:100px; font-size:13px; font-weight:500;
+  border:1px solid var(--glass-border); background:var(--glass); color:var(--text-dim);
+  transition:all .2s var(--ease); user-select:none;
+}
+.pill:hover{color:var(--text); border-color:var(--purple-2);}
+.pill.selected{
+  background:linear-gradient(135deg,var(--purple),var(--blue)); color:#fff; border-color:transparent;
+  box-shadow:0 4px 16px rgba(139,92,246,.35);
+}
+.gen-btn-row{margin-top:26px;}
+#generateBtn{width:100%;}
+
+.output-panel{border-radius:var(--radius-lg); padding:30px; min-height:520px;}
+.output-empty{
+  height:460px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; color:var(--text-faint); gap:14px;
+}
+.output-empty .ic-big{width:56px; height:56px; opacity:.5;}
+.output-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; flex-wrap:wrap; gap:10px;}
+.output-header h3{font-size:20px; font-weight:600;}
+.output-actions{display:flex; gap:8px;}
+.out-block{border-radius:var(--radius-sm); padding:18px 20px; margin-bottom:14px; border:1px solid var(--glass-border); background:var(--glass);}
+.out-block .label{font-size:11.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--purple-2); font-weight:700; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between;}
+.out-block .content{font-size:14.5px; line-height:1.7; color:var(--text); white-space:pre-wrap;}
+.out-block .content.small{font-size:13.5px; color:var(--text-dim);}
+.tag-list{display:flex; flex-wrap:wrap; gap:8px;}
+.tag{padding:5px 12px; border-radius:100px; font-size:12.5px; background:rgba(139,92,246,.14); color:var(--purple-2); border:1px solid rgba(139,92,246,.25);}
+.copy-mini{background:none; border:none; color:var(--text-faint); font-size:11.5px; display:flex; align-items:center; gap:4px;}
+.copy-mini:hover{color:var(--purple-2);}
+.copy-mini svg{width:12px; height:12px;}
+.scene-item{border-left:2px solid var(--purple); padding-left:14px; margin-bottom:14px;}
+.scene-item b{color:var(--purple-2); font-size:13px;}
+
+/* loading */
+.loader{display:flex; flex-direction:column; align-items:center; justify-content:center; height:460px; gap:18px;}
+.spinner{width:46px; height:46px; border-radius:50%; border:3px solid var(--glass-border); border-top-color:var(--purple); animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loader p{color:var(--text-dim); font-size:14px;}
+
+/* ============ TOOLS GRID ============ */
+.tools-grid{max-width:1180px; margin:0 auto; padding:40px 20px 100px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+@media(max-width:900px){.tools-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.tools-grid{grid-template-columns:1fr;}}
+.tool-card{border-radius:var(--radius); padding:22px; display:flex; flex-direction:column; gap:12px;}
+.tool-card .ic{width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(76,141,255,.18)); color:var(--purple-2); display:flex; align-items:center; justify-content:center;}
+.tool-card .ic svg{width:18px; height:18px;}
+.tool-card h4{font-size:15px; font-weight:600;}
+.tool-card p{font-size:13px; color:var(--text-dim); line-height:1.5;}
+.tool-card textarea{
+  width:100%; min-height:64px; resize:vertical; border-radius:10px; border:1px solid var(--glass-border);
+  background:var(--bg-elevated); color:var(--text); padding:10px 12px; font-size:13.5px; font-family:inherit;
+}
+.tool-card textarea:focus{outline:none; border-color:var(--purple-2);}
+.tool-output{border-radius:10px; background:var(--glass); border:1px solid var(--glass-border); padding:12px 14px; font-size:13px; color:var(--text-dim); line-height:1.6; display:none; white-space:pre-wrap; max-height:220px; overflow-y:auto;}
+.tool-output ul{padding-left:18px;}
+.tool-output li{margin-bottom:6px; color:var(--text);}
+
+/* ============ DASHBOARD ============ */
+.dash-wrap{max-width:1080px; margin:0 auto; padding:36px 20px 100px;}
+.tabs{display:flex; gap:6px; margin-bottom:26px; border-bottom:1px solid var(--glass-border); overflow-x:auto;}
+.tab{padding:12px 18px; font-size:14px; font-weight:500; color:var(--text-dim); border-bottom:2px solid transparent; white-space:nowrap; background:none; border-top:none; border-left:none; border-right:none;}
+.tab.active{color:var(--purple-2); border-bottom-color:var(--purple);}
+.script-row{border-radius:var(--radius); padding:18px 20px; display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; gap:14px; flex-wrap:wrap;}
+.script-info h4{font-size:14.5px; font-weight:600; margin-bottom:4px;}
+.script-info .meta{font-size:12px; color:var(--text-faint); display:flex; gap:8px; flex-wrap:wrap;}
+.script-actions{display:flex; gap:6px; align-items:center;}
+.icon-mini{width:32px; height:32px; border-radius:8px; border:1px solid var(--glass-border); background:var(--glass); display:flex; align-items:center; justify-content:center; color:var(--text-dim); transition:all .2s;}
+.icon-mini:hover{color:var(--text); border-color:var(--purple-2);}
+.icon-mini svg{width:14px; height:14px;}
+.icon-mini.fav.active{color:#fbbf24; border-color:#fbbf24;}
+.empty-state{text-align:center; padding:80px 20px; color:var(--text-faint);}
+.empty-state svg{width:44px; height:44px; opacity:.4; margin-bottom:16px;}
+
+/* ============ SUPPORT PAGE ============ */
+.support-wrap{max-width:640px; margin:0 auto; padding:90px 24px 120px; text-align:center;}
+.support-card{border-radius:var(--radius-lg); padding:52px 36px; position:relative; overflow:hidden;}
+.support-card::before{content:""; position:absolute; top:-60px; right:-60px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle,var(--purple),transparent 70%); opacity:.4; filter:blur(20px);}
+.support-card h2{font-size:clamp(1.5rem,3vw,2.1rem); margin-bottom:14px; position:relative;}
+.support-card p{color:var(--text-dim); font-size:15px; line-height:1.7; margin-bottom:30px; position:relative;}
+.coffee-btn{position:relative;}
+
+/* toast */
+#toast{position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px); z-index:200; padding:12px 22px; border-radius:100px; font-size:13.5px; font-weight:500; opacity:0; pointer-events:none; transition:all .35s var(--ease);}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+footer{text-align:center; padding:36px 20px; color:var(--text-faint); font-size:13px; border-top:1px solid var(--glass-border);}
+
+@media(max-width:760px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .mobile-menu.open{display:flex;}
+}
+</style>
+</head>
+<body>
+
+<div id="aurora"><span></span><span></span><span></span></div>
+
+<nav class="glass">
+  <div class="logo"><span class="dot"></span> CreatorScript <span style="color:var(--purple-2)">AI</span></div>
+  <div class="nav-links" id="navLinks">
+    <button data-view="home" class="active">Home</button>
+    <button data-view="generator">Generator</button>
+    <button data-view="tools">AI Tools</button>
+    <button data-view="dashboard">Dashboard</button>
+    <button data-view="support">Support</button>
+  </div>
+  <div class="nav-right">
+    <button class="icon-btn" id="themeToggle" title="Toggle theme">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <button class="icon-btn hamburger" id="hamburgerBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu glass" id="mobileMenu">
+  <button data-view="home" class="active">Home</button>
+  <button data-view="generator">Generator</button>
+  <button data-view="tools">AI Tools</button>
+  <button data-view="dashboard">Dashboard</button>
+  <button data-view="support">Support</button>
+</div>
+
+<main class="wrap">
+
+<!-- ============ HOME ============ -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <div class="eyebrow glass">✨ AI Script Studio for Creators</div>
+    <h1>Create Viral Video Scripts in Seconds.</h1>
+    <p class="sub">Generate short stories, long stories, YouTube scripts, Instagram reels, Facebook videos, hooks, titles, descriptions, hashtags and AI prompts instantly.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" data-view="generator">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+        Generate Script
+      </button>
+      <a class="btn btn-ghost" href="https://buymeacoffee.com/roarfardeen" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg>
+        Support Developer
+      </a>
+    </div>
+
+    <div class="filmstrip-wrap">
+      <div class="filmstrip" id="filmstrip"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>One studio. Every platform.</h2>
+      <p>Built for the way creators actually work — pick a platform, pick a vibe, get a finished script.</p>
+    </div>
+    <div class="platform-row">
+      <div class="platform-chip glass"><span style="color:#ff4d4d">▶</span> YouTube</div>
+      <div class="platform-chip glass"><span style="color:var(--pink)">◆</span> Instagram</div>
+      <div class="platform-chip glass"><span style="color:var(--blue)">f</span> Facebook</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Everything a script needs, generated at once</h2>
+      <p>Not just words on a page — a full production package for every video you make.</p>
+    </div>
+    <div class="grid cols-4" id="featureGrid"></div>
+  </div>
+
+  <div class="section" style="text-align:center; padding-top:20px; padding-bottom:110px;">
+    <h2 style="font-size:clamp(1.6rem,3vw,2.3rem); font-weight:600; margin-bottom:18px;">Ready to script your next viral video?</h2>
+    <button class="btn btn-primary" data-view="generator" style="margin-top:8px;">Generate Script →</button>
+  </div>
+</section>
+
+<!-- ============ GENERATOR ============ -->
+<section class="view" id="view-generator">
+  <div class="gen-layout">
+    <div class="panel glass">
+      <h3 style="font-size:18px; font-weight:600; margin-bottom:4px;">Build your script</h3>
+      <p style="font-size:13px; color:var(--text-faint);">Choose your settings, then generate.</p>
+
+      <div class="panel-title">Platform</div>
+      <div class="pill-group" data-field="platform">
+        <div class="pill selected" data-value="YouTube">YouTube</div>
+        <div class="pill" data-value="Instagram">Instagram</div>
+        <div class="pill" data-value="Facebook">Facebook</div>
+      </div>
+
+      <div class="panel-title">Language</div>
+      <div class="pill-group" data-field="language">
+        <div class="pill selected" data-value="English">English</div>
+        <div class="pill" data-value="Hindi">Hindi</div>
+        <div class="pill" data-value="Hinglish">Hinglish</div>
+      </div>
+
+      <div class="panel-title">Story Type</div>
+      <div class="pill-group" data-field="storyType">
+        <div class="pill selected" data-value="Short Story">Short Story</div>
+        <div class="pill" data-value="Long Story">Long Story</div>
+      </div>
+
+      <div class="panel-title">Content Type</div>
+      <div class="pill-group" data-field="contentType">
+        <div class="pill selected" data-value="Motivation">Motivation</div>
+        <div class="pill" data-value="Horror">Horror</div>
+        <div class="pill" data-value="Funny">Funny</div>
+        <div class="pill" data-value="Emotional">Emotional</div>
+        <div class="pill" data-value="Kids">Kids</div>
+        <div class="pill" data-value="Facts">Facts</div>
+        <div class="pill" data-value="History">History</div>
+        <div class="pill" data-value="AI">AI</div>
+        <div class="pill" data-value="Business">Business</div>
+        <div class="pill" data-value="Success">Success</div>
+        <div class="pill" data-value="Crime">Crime</div>
+        <div class="pill" data-value="Animals">Animals</div>
+        <div class="pill" data-value="Gaming">Gaming</div>
+        <div class="pill" data-value="Technology">Technology</div>
+        <div class="pill" data-value="Love Story">Love Story</div>
+        <div class="pill" data-value="Mythology">Mythology</div>
+        <div class="pill" data-value="Sci-Fi">Sci-Fi</div>
+      </div>
+
+      <div class="panel-title">Duration</div>
+      <div class="pill-group" data-field="duration">
+        <div class="pill" data-value="15 sec">15 sec</div>
+        <div class="pill selected" data-value="30 sec">30 sec</div>
+        <div class="pill" data-value="60 sec">60 sec</div>
+        <div class="pill" data-value="3 min">3 min</div>
+        <div class="pill" data-value="5 min">5 min</div>
+        <div class="pill" data-value="10 min">10 min</div>
+      </div>
+
+      <div class="panel-title">Tone</div>
+      <div class="pill-group" data-field="tone">
+        <div class="pill selected" data-value="Storytelling">Storytelling</div>
+        <div class="pill" data-value="Funny">Funny</div>
+        <div class="pill" data-value="Emotional">Emotional</div>
+        <div class="pill" data-value="Professional">Professional</div>
+        <div class="pill" data-value="Luxury">Luxury</div>
+        <div class="pill" data-value="Cinematic">Cinematic</div>
+        <div class="pill" data-value="Dark">Dark</div>
+        <div class="pill" data-value="Educational">Educational</div>
+      </div>
+
+      <div class="panel-title">Audience</div>
+      <div class="pill-group" data-field="audience">
+        <div class="pill selected" data-value="General">General</div>
+        <div class="pill" data-value="Kids">Kids</div>
+        <div class="pill" data-value="Teen">Teen</div>
+        <div class="pill" data-value="Adults">Adults</div>
+      </div>
+
+      <div class="panel-title">Topic <span style="color:var(--text-faint); font-weight:400; text-transform:none;">(optional)</span></div>
+      <textarea id="topicInput" placeholder="e.g. a founder who almost quit before their big break..." style="width:100%; min-height:60px; resize:vertical; border-radius:10px; border:1px solid var(--glass-border); background:var(--bg-elevated); color:var(--text); padding:10px 12px; font-size:13.5px; font-family:inherit;"></textarea>
+
+      <div class="gen-btn-row">
+        <button class="btn btn-primary" id="generateBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+          Generate Script
+        </button>
+      </div>
+    </div>
+
+    <div class="output-panel glass" id="outputPanel">
+      <div class="output-empty">
+        <svg class="ic-big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+        <p style="font-size:15px;">Your generated script will appear here.<br>Choose your settings and hit Generate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section class="view" id="view-tools">
+  <div class="hero" style="padding-bottom:10px;">
+    <div class="eyebrow glass">⚡ Quick tools</div>
+    <h1 style="font-size:clamp(2rem,4.5vw,3rem);">Extra AI Tools</h1>
+    <p class="sub">Need just one thing? Generate it in a single click.</p>
+  </div>
+  <div class="tools-grid" id="toolsGrid"></div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="view" id="view-dashboard">
+  <div class="dash-wrap">
+    <h2 style="font-size:26px; font-weight:600; margin-bottom:4px;">Your Dashboard</h2>
+    <p style="color:var(--text-dim); font-size:14px; margin-bottom:26px;">Every script you generate is saved here automatically.</p>
+    <div class="tabs">
+      <button class="tab active" data-tab="recent">Recent</button>
+      <button class="tab" data-tab="saved">Saved</button>
+      <button class="tab" data-tab="favorites">Favorites</button>
+      <button class="tab" data-tab="history">History</button>
+    </div>
+    <div id="dashList"></div>
+  </div>
+</section>
+
+<!-- ============ SUPPORT ============ -->
+<section class="view" id="view-support">
+  <div class="support-wrap">
+    <div class="support-card glass">
+      <h2>Built solo. Kept free.<br>Fueled by coffee.</h2>
+      <p>CreatorScript AI is an independent project. If it's helping you script, hook and grow faster, consider buying the developer a coffee — it directly funds new features, better prompts and faster generation.</p>
+      <a class="btn btn-primary coffee-btn" href="https://buymeacoffee.com/roarfardeen" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg>
+        Buy Me a Coffee
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 CreatorScript AI — Made for creators, by a creator.</footer>
+
+<div id="toast" class="glass"></div>
+
+<script>
+/* ============================================================
+   CreatorScript AI — app logic
+   ============================================================ */
+
+/* ---------- ICONS ---------- */
+const ICONS = {
+  bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
+  film:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  video:'<rect x="2" y="5" width="14" height="14" rx="2"/><path d="m22 8-6 4 6 4Z"/>',
+  tag:'<path d="M12 2H2v10l9.29 9.29a2 2 0 0 0 2.82 0l7.18-7.18a2 2 0 0 0 0-2.82Z"/><circle cx="7" cy="7" r="1"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/>',
+  type:'<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
+  spark:'<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>',
+  hash:'<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>',
+  caption:'<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="6" y1="10" x2="10" y2="10"/><line x1="12" y1="10" x2="18" y2="10"/><line x1="6" y1="14" x2="14" y2="14"/>',
+  lightbulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.5.4.8 1 .8 1.7v.6h6.4v-.6c0-.7.3-1.3.8-1.7A7 7 0 0 0 12 2Z"/>',
+  trend:'<polyline points="3 17 9 11 13 15 21 6"/><polyline points="14 6 21 6 21 13"/>',
+  wand:'<path d="m15 4 1.5 1.5M4 20l10-10M18 3l3 3-2 2-3-3ZM3 21l4-1 8-8-3-3-8 8Z"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  download:'<path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/>',
+  star:'<polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/>',
+  trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  empty:'<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
+  camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/>'
+};
+function icon(name){ return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||ICONS.bolt}</svg>`; }
+
+/* ---------- FILMSTRIP ---------- */
+const frameData = [
+  {t:'Horror • Night Walk', c1:'#7c3aed', c2:'#1e1b4b'},
+  {t:'Motivation • Rise', c1:'#8b5cf6', c2:'#4c8dff'},
+  {t:'Crime • Cold Case', c1:'#4c1d95', c2:'#111827'},
+  {t:'History • Empires', c1:'#c026d3', c2:'#312e81'},
+  {t:'Sci-Fi • Orbit', c1:'#4c8dff', c2:'#1e3a8a'},
+  {t:'Love • Reunion', c1:'#c965f5', c2:'#7c3aed'},
+  {t:'Facts • Mind Blown', c1:'#8b5cf6', c2:'#312e81'},
+  {t:'Mythology • Gods', c1:'#a78bfa', c2:'#1e1b4b'}
+];
+function buildFilmstrip(){
+  const el = document.getElementById('filmstrip');
+  const frames = [...frameData, ...frameData].map(f =>
+    `<div class="frame" style="--f1:${f.c1};--f2:${f.c2}">${f.t}</div>`).join('');
+  el.innerHTML = frames;
+}
+
+/* ---------- FEATURE GRID ---------- */
+const features = [
+  {ic:'bolt', t:'Viral Hook', d:'A scroll-stopping first line engineered for your platform and tone.'},
+  {ic:'film', t:'Complete Script', d:'Scene-by-scene narration, ready to record or voice over.'},
+  {ic:'camera', t:'Camera & Visuals', d:'Shot angles and visual direction for every scene.'},
+  {ic:'image', t:'AI Image & Video Prompts', d:'Ready-to-paste prompts for Midjourney, Runway and Sora.'},
+  {ic:'type', t:'Thumbnail & Title', d:'Click-worthy thumbnail text and a title built for the algorithm.'},
+  {ic:'search', t:'SEO Description & Keywords', d:'Discoverable copy tuned for YouTube, Instagram and Facebook search.'},
+  {ic:'hash', t:'Trending Hashtags', d:'A tag set matched to your content category and audience.'},
+  {ic:'clock', t:'Best Upload Time', d:'A suggested posting window based on your content type.'}
+];
+function buildFeatureGrid(){
+  document.getElementById('featureGrid').innerHTML = features.map(f => `
+    <div class="card glass">
+      <div class="ic">${icon(f.ic)}</div>
+      <h3>${f.t}</h3>
+      <p>${f.d}</p>
+    </div>`).join('');
+}
+
+/* ---------- ROUTER ---------- */
+const views = ['home','generator','tools','dashboard','support'];
+function navigate(view){
+  views.forEach(v => document.getElementById('view-'+v).classList.toggle('active', v===view));
+  document.querySelectorAll('.nav-links button, .mobile-menu button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.view===view);
+  });
+  document.getElementById('mobileMenu').classList.remove('open');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(view==='dashboard') renderDashboard(currentTab);
+}
+document.addEventListener('click', (e)=>{
+  const btn = e.target.closest('[data-view]');
+  if(btn){ navigate(btn.dataset.view); }
+});
+document.getElementById('hamburgerBtn').addEventListener('click', ()=>{
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+
+/* ---------- THEME ---------- */
+function setTheme(mode){
+  document.documentElement.classList.toggle('light', mode==='light');
+  document.getElementById('themeIcon').innerHTML = mode==='light'
+    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+    : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+  themeMode = mode;
+}
+let themeMode = 'dark';
+document.getElementById('themeToggle').addEventListener('click', ()=> setTheme(themeMode==='dark' ? 'light':'dark'));
+
+/* ---------- TOAST ---------- */
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=> t.classList.remove('show'), 2400);
+}
+
+/* ---------- CLAUDE API ---------- */
+async function askClaude(systemPrompt, userPrompt){
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      model:'claude-sonnet-4-6',
+      max_tokens: 4000,
+      system: systemPrompt,
+      messages:[{role:'user', content: userPrompt}]
+    })
+  });
+  const data = await res.json();
+  const textBlock = (data.content||[]).find(b=>b.type==='text');
+  if(!textBlock) throw new Error('No response');
+  return textBlock.text;
+}
+function parseJSON(raw){
+  let clean = raw.trim().replace(/^```json/i,'').replace(/^```/,'').replace(/```$/,'').trim();
+  const first = clean.indexOf('{'), last = clean.lastIndexOf('}');
+  const firstArr = clean.indexOf('['), lastArr = clean.lastIndexOf(']');
+  // prefer object unless array comes first
+  if(first !== -1 && (firstArr === -1 || first < firstArr)){
+    clean = clean.slice(first, last+1);
+  } else if(firstArr !== -1){
+    clean = clean.slice(firstArr, lastArr+1);
+  }
+  return JSON.parse(clean);
+}
+
+/* ---------- GENERATOR FORM STATE ---------- */
+const formState = {
+  platform:'YouTube', language:'English', storyType:'Short Story', contentType:'Motivation',
+  duration:'30 sec', tone:'Storytelling', audience:'General'
+};
+document.querySelectorAll('.pill-group').forEach(group=>{
+  group.addEventListener('click', (e)=>{
+    const pill = e.target.closest('.pill');
+    if(!pill) return;
+    group.querySelectorAll('.pill').forEach(p=>p.classList.remove('selected'));
+    pill.classList.add('selected');
+    formState[group.dataset.field] = pill.dataset.value;
+  });
+});
+
+function buildScriptPrompt(){
+  const topic = document.getElementById('topicInput').value.trim();
+  const topicLine = topic ? `Specific topic/idea to build on: "${topic}"` : `Invent a fresh, original topic idea yourself that fits the content type.`;
+  return `Create a complete short-form video script package with the following brief:
+Platform: ${formState.platform}
+Language: ${formState.language} (write ALL script/narration content in this language; Hinglish means natural Hindi-English code-mixed as spoken by Indian creators, written in Roman script)
+Story Type: ${formState.storyType}
+Content Type/Category: ${formState.contentType}
+Target Duration: ${formState.duration}
+Tone: ${formState.tone}
+Audience: ${formState.audience}
+${topicLine}
+
+Return ONLY a raw JSON object (no markdown fences, no commentary) with EXACTLY these keys:
+{
+ "hook": "a punchy 1-2 sentence viral opening hook",
+ "script": "the full narration script written start to finish, ready to read aloud, matching the target duration and language",
+ "scenes": [{"scene":"Scene 1","narration":"...","camera":"camera angle/movement","visual":"visual direction/what's on screen"}],
+ "aiImagePrompts": ["prompt 1", "prompt 2", "prompt 3"],
+ "aiVideoPrompts": ["prompt 1", "prompt 2"],
+ "thumbnailPrompt": "a detailed AI image prompt for the thumbnail art",
+ "thumbnailText": "short punchy text overlay for the thumbnail (3-6 words)",
+ "title": "an SEO/algorithm friendly video title",
+ "seoDescription": "a 2-3 sentence SEO optimized video description",
+ "seoKeywords": ["keyword1","keyword2","keyword3","keyword4","keyword5"],
+ "hashtags": ["#tag1","#tag2","#tag3","#tag4","#tag5","#tag6"],
+ "cta": "a natural call to action line for the end of the video",
+ "bestUploadTime": "a suggested best upload day/time and short reason",
+ "contentCategory": "a one-line content category classification"
+}
+Provide 4-8 items in "scenes" depending on duration. Make everything genuinely usable, specific, and non-generic.`;
+}
+
+let lastGenerated = null;
+
+document.getElementById('generateBtn').addEventListener('click', async ()=>{
+  const btn = document.getElementById('generateBtn');
+  const panel = document.getElementById('outputPanel');
+  btn.disabled = true;
+  panel.innerHTML = `<div class="loader"><div class="spinner"></div><p>Writing your script...</p></div>`;
+  try{
+    const raw = await askClaude(
+      'You are an elite viral short-form video scriptwriter and social media strategist. You always respond with valid raw JSON only, no markdown formatting, no extra commentary.',
+      buildScriptPrompt()
+    );
+    const data = parseJSON(raw);
+    lastGenerated = data;
+    renderOutput(data);
+    saveScriptRecord(data);
+  }catch(err){
+    console.error(err);
+    panel.innerHTML = `<div class="output-empty"><p style="color:var(--danger)">Something went wrong generating your script. Please try again.</p></div>`;
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+function copyBtn(text){
+  return `<button class="copy-mini" onclick="copyToClipboard(this)" data-copy="${encodeURIComponent(text)}">${icon('copy')} Copy</button>`;
+}
+window.copyToClipboard = function(el){
+  const text = decodeURIComponent(el.dataset.copy);
+  navigator.clipboard.writeText(text).then(()=> toast('Copied to clipboard'));
+};
+
+function renderOutput(d){
+  const panel = document.getElementById('outputPanel');
+  const scenesHtml = (d.scenes||[]).map(s => `
+    <div class="scene-item">
+      <b>${s.scene||'Scene'}</b><br>
+      <span style="font-size:13.5px;">${s.narration||''}</span><br>
+      <span style="font-size:12.5px;color:var(--text-faint)">🎥 ${s.camera||''} &nbsp;•&nbsp; 🖼 ${s.visual||''}</span>
+    </div>`).join('');
+
+  panel.innerHTML = `
+    <div class="output-header">
+      <h3>Your Script</h3>
+      <div class="output-actions">
+        <button class="btn btn-ghost btn-sm" onclick="downloadTXT()">${icon('download')} TXT</button>
+        <button class="btn btn-ghost btn-sm" onclick="downloadPDF()">${icon('download')} PDF</button>
+      </div>
+    </div>
+
+    <div class="out-block"><div class="label">Viral Hook ${copyBtn(d.hook||'')}</div><div class="content">${d.hook||''}</div></div>
+    <div class="out-block"><div class="label">Complete Script ${copyBtn(d.script||'')}</div><div class="content">${d.script||''}</div></div>
+    <div class="out-block"><div class="label">Scene by Scene</div>${scenesHtml}</div>
+    <div class="out-block"><div class="label">AI Image Prompts ${copyBtn((d.aiImagePrompts||[]).join('\\n'))}</div><div class="content small">${(d.aiImagePrompts||[]).map(p=>'• '+p).join('<br>')}</div></div>
+    <div class="out-block"><div class="label">AI Video Prompts ${copyBtn((d.aiVideoPrompts||[]).join('\\n'))}</div><div class="content small">${(d.aiVideoPrompts||[]).map(p=>'• '+p).join('<br>')}</div></div>
+    <div class="out-block"><div class="label">Thumbnail Prompt ${copyBtn(d.thumbnailPrompt||'')}</div><div class="content small">${d.thumbnailPrompt||''}</div></div>
+    <div class="out-block"><div class="label">Thumbnail Text ${copyBtn(d.thumbnailText||'')}</div><div class="content">${d.thumbnailText||''}</div></div>
+    <div class="out-block"><div class="label">Video Title ${copyBtn(d.title||'')}</div><div class="content">${d.title||''}</div></div>
+    <div class="out-block"><div class="label">SEO Description ${copyBtn(d.seoDescription||'')}</div><div class="content small">${d.seoDescription||''}</div></div>
+    <div class="out-block"><div class="label">SEO Keywords</div><div class="tag-list">${(d.seoKeywords||[]).map(k=>`<span class="tag">${k}</span>`).join('')}</div></div>
+    <div class="out-block"><div class="label">Trending Hashtags ${copyBtn((d.hashtags||[]).join(' '))}</div><div class="tag-list">${(d.hashtags||[]).map(k=>`<span class="tag">${k}</span>`).join('')}</div></div>
+    <div class="out-block"><div class="label">Call To Action ${copyBtn(d.cta||'')}</div><div class="content">${d.cta||''}</div></div>
+    <div class="out-block"><div class="label">Best Upload Time</div><div class="content small">${d.bestUploadTime||''}</div></div>
+    <div class="out-block"><div class="label">Content Category</div><div class="content small">${d.contentCategory||''}</div></div>
+  `;
+}
+
+function scriptToText(d){
+  return `CREATORSCRIPT AI — GENERATED SCRIPT
+=====================================
+
+VIRAL HOOK
+${d.hook||''}
+
+COMPLETE SCRIPT
+${d.script||''}
+
+SCENE BY SCENE
+${(d.scenes||[]).map(s=>`${s.scene}\n${s.narration}\nCamera: ${s.camera}\nVisual: ${s.visual}\n`).join('\n')}
+
+AI IMAGE PROMPTS
+${(d.aiImagePrompts||[]).map(p=>'- '+p).join('\n')}
+
+AI VIDEO PROMPTS
+${(d.aiVideoPrompts||[]).map(p=>'- '+p).join('\n')}
+
+THUMBNAIL PROMPT
+${d.thumbnailPrompt||''}
+
+THUMBNAIL TEXT
+${d.thumbnailText||''}
+
+VIDEO TITLE
+${d.title||''}
+
+SEO DESCRIPTION
+${d.seoDescription||''}
+
+SEO KEYWORDS
+${(d.seoKeywords||[]).join(', ')}
+
+TRENDING HASHTAGS
+${(d.hashtags||[]).join(' ')}
+
+CALL TO ACTION
+${d.cta||''}
+
+BEST UPLOAD TIME
+${d.bestUploadTime||''}
+
+CONTENT CATEGORY
+${d.contentCategory||''}
+`;
+}
+
+window.downloadTXT = function(){
+  if(!lastGenerated) return;
+  const blob = new Blob([scriptToText(lastGenerated)], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (lastGenerated.title || 'creatorscript').replace(/[^a-z0-9]+/gi,'_').slice(0,50) + '.txt';
+  a.click();
+  toast('Downloaded as TXT');
+};
+window.downloadPDF = function(){
+  if(!lastGenerated) return;
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:'pt', format:'a4'});
+  const text = scriptToText(lastGenerated);
+  const lines = doc.splitTextToSize(text, 500);
+  doc.setFont('helvetica'); doc.setFontSize(11);
+  let y = 40, page = 0;
+  lines.forEach(line=>{
+    if(y > 780){ doc.addPage(); y = 40; }
+    doc.text(line, 40, y);
+    y += 15;
+  });
+  doc.save((lastGenerated.title || 'creatorscript').replace(/[^a-z0-9]+/gi,'_').slice(0,50) + '.pdf');
+  toast('Downloaded as PDF');
+};
+
+/* ---------- STORAGE / DASHBOARD ---------- */
+let scriptIndex = [];
+async function loadIndex(){
+  try{
+    const res = await window.storage.get('script-index', false);
+    scriptIndex = res ? JSON.parse(res.value) : [];
+  }catch(e){ scriptIndex = []; }
+}
+async function saveIndex(){
+  try{ await window.storage.set('script-index', JSON.stringify(scriptIndex), false); }catch(e){}
+}
+async function saveScriptRecord(data){
+  const id = 'id'+Date.now();
+  const record = {id, data, date:new Date().toISOString(), saved:false, favorite:false,
+    title: data.title || 'Untitled Script', platform: formState.platform, contentType: formState.contentType};
+  try{
+    await window.storage.set('script:'+id, JSON.stringify(record), false);
+    scriptIndex.unshift({id, title:record.title, platform:record.platform, contentType:record.contentType, date:record.date, saved:false, favorite:false});
+    await saveIndex();
+  }catch(e){ console.error('storage failed', e); }
+}
+async function getScript(id){
+  const res = await window.storage.get('script:'+id, false);
+  return res ? JSON.parse(res.value) : null;
+}
+async function toggleFlag(id, flag){
+  const entry = scriptIndex.find(s=>s.id===id);
+  if(!entry) return;
+  entry[flag] = !entry[flag];
+  await saveIndex();
+  const rec = await getScript(id);
+  if(rec){ rec[flag] = entry[flag]; await window.storage.set('script:'+id, JSON.stringify(rec), false); }
+  renderDashboard(currentTab);
+}
+async function deleteScript(id){
+  scriptIndex = scriptIndex.filter(s=>s.id!==id);
+  await saveIndex();
+  try{ await window.storage.delete('script:'+id, false); }catch(e){}
+  renderDashboard(currentTab);
+}
+
+let currentTab = 'recent';
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    currentTab = t.dataset.tab;
+    renderDashboard(currentTab);
+  });
+});
+
+function fmtDate(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString(undefined,{month:'short', day:'numeric'}) + ' · ' + d.toLocaleTimeString(undefined,{hour:'2-digit', minute:'2-digit'});
+}
+
+function renderDashboard(tab){
+  const list = document.getElementById('dashList');
+  let items = [...scriptIndex];
+  if(tab==='recent') items = items.slice(0,10);
+  else if(tab==='saved') items = items.filter(i=>i.saved);
+  else if(tab==='favorites') items = items.filter(i=>i.favorite);
+  // history = all
+
+  if(items.length===0){
+    list.innerHTML = `<div class="empty-state glass" style="border-radius:var(--radius-lg);">
+      ${icon('empty')}
+      <p>No scripts here yet. Head to the Generator to create your first one.</p>
+    </div>`;
+    return;
+  }
+
+  list.innerHTML = items.map(i => `
+    <div class="script-row glass">
+      <div class="script-info">
+        <h4>${i.title}</h4>
+        <div class="meta"><span>${i.platform}</span>&bull;<span>${i.contentType}</span>&bull;<span>${fmtDate(i.date)}</span></div>
+      </div>
+      <div class="script-actions">
+        <button class="icon-mini fav ${i.favorite?'active':''}" onclick="toggleFlag('${i.id}','favorite')" title="Favorite">${icon('star')}</button>
+        <button class="icon-mini ${i.saved?'active':''}" onclick="toggleFlag('${i.id}','saved')" title="Save">${icon('heart')}</button>
+        <button class="icon-mini" onclick="copyScript('${i.id}')" title="Copy">${icon('copy')}</button>
+        <button class="icon-mini" onclick="downloadScriptTxt('${i.id}')" title="Download TXT">${icon('download')}</button>
+        <button class="icon-mini" onclick="deleteScript('${i.id}')" title="Delete">${icon('trash')}</button>
+      </div>
+    </div>`).join('');
+}
+window.toggleFlag = toggleFlag;
+window.deleteScript = deleteScript;
+window.copyScript = async function(id){
+  const rec = await getScript(id);
+  if(rec){ navigator.clipboard.writeText(scriptToText(rec.data)); toast('Copied to clipboard'); }
+};
+window.downloadScriptTxt = async function(id){
+  const rec = await getScript(id);
+  if(!rec) return;
+  const blob = new Blob([scriptToText(rec.data)], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = rec.title.replace(/[^a-z0-9]+/gi,'_').slice(0,50) + '.txt';
+  a.click();
+  toast('Downloaded as TXT');
+};
+
+/* ---------- EXTRA AI TOOLS ---------- */
+const toolConfigs = [
+  {key:'title', icon:'type', name:'Title Generator', desc:'Punchy, SEO-friendly video titles.', placeholder:'What is your video about?'},
+  {key:'hook', icon:'bolt', name:'Hook Generator', desc:'Scroll-stopping opening lines.', placeholder:'Describe your video topic...'},
+  {key:'description', icon:'search', name:'Description Generator', desc:'SEO optimized video descriptions.', placeholder:'Give a short summary of your video...'},
+  {key:'hashtag', icon:'hash', name:'Hashtag Generator', desc:'Trending, relevant hashtag sets.', placeholder:'Your content topic or niche...'},
+  {key:'thumbnail', icon:'image', name:'Thumbnail Prompt Generator', desc:'AI image prompts for thumbnails.', placeholder:'Describe the thumbnail concept...'},
+  {key:'caption', icon:'caption', name:'Caption Generator', desc:'Reel and post captions that hook.', placeholder:'What is the post about?'},
+  {key:'idea', icon:'lightbulb', name:'Story Idea Generator', desc:'Fresh story concepts on demand.', placeholder:'Pick a genre or theme...'},
+  {key:'topic', icon:'trend', name:'Viral Topic Generator', desc:'Trending topics for your niche.', placeholder:'Your channel niche...'},
+  {key:'aiprompt', icon:'wand', name:'AI Prompt Generator', desc:'Prompts for AI image & video tools.', placeholder:'Describe the visual you want...'}
+];
+function buildToolsGrid(){
+  document.getElementById('toolsGrid').innerHTML = toolConfigs.map(t => `
+    <div class="tool-card glass">
+      <div class="ic">${icon(t.icon)}</div>
+      <h4>${t.name}</h4>
+      <p>${t.desc}</p>
+      <textarea id="tool-input-${t.key}" placeholder="${t.placeholder}"></textarea>
+      <button class="btn btn-primary btn-sm" onclick="runTool('${t.key}')">${icon('spark')} Generate</button>
+      <div class="tool-output" id="tool-output-${t.key}"></div>
+    </div>`).join('');
+}
+
+function toolPrompt(key, input){
+  const base = input ? `Topic/context: "${input}"` : `No specific topic given — invent something broadly appealing for creators.`;
+  const map = {
+    title: `Generate 6 punchy, algorithm-friendly YouTube/Instagram/Facebook video titles. ${base}`,
+    hook: `Generate 6 scroll-stopping viral video opening hooks (1-2 sentences each). ${base}`,
+    description: `Write 3 SEO-optimized video descriptions (2-3 sentences each). ${base}`,
+    hashtag: `Generate 20 relevant trending hashtags. ${base}`,
+    thumbnail: `Generate 5 detailed AI image prompts for eye-catching video thumbnails. ${base}`,
+    caption: `Generate 6 engaging social captions for a reel/post. ${base}`,
+    idea: `Generate 6 original, specific short-video story ideas. ${base}`,
+    topic: `Generate 8 currently viral-worthy video topic ideas for creators. ${base}`,
+    aiprompt: `Generate 6 detailed AI image/video generation prompts (Midjourney/Runway/Sora style). ${base}`
+  };
+  return `${map[key]}\nReturn ONLY a raw JSON array of strings, no markdown, no commentary. Example: ["item 1","item 2"]`;
+}
+
+window.runTool = async function(key){
+  const input = document.getElementById('tool-input-'+key).value.trim();
+  const out = document.getElementById('tool-output-'+key);
+  out.style.display = 'block';
+  out.innerHTML = 'Generating...';
+  try{
+    const raw = await askClaude(
+      'You are an elite viral social media content strategist. Always respond with a raw JSON array of strings only.',
+      toolPrompt(key, input)
+    );
+    const items = parseJSON(raw);
+    out.innerHTML = `<ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>
+      <button class="copy-mini" onclick="copyToClipboard(this)" data-copy="${encodeURIComponent(items.join('\\n'))}">${icon('copy')} Copy all</button>`;
+  }catch(e){
+    console.error(e);
+    out.innerHTML = 'Could not generate right now — please try again.';
+  }
+};
+
+/* ---------- INIT ---------- */
+(async function init(){
+  buildFilmstrip();
+  buildFeatureGrid();
+  buildToolsGrid();
+  await loadIndex();
+  setTheme('dark');
+})();
+
+</script>
+</body>
+</html>
